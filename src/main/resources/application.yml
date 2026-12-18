@@ -35,7 +35,14 @@ quarkus:
     payment-server:
       uri: ${PAYMENT_SERVER_URI:http://localhost:9090/payment}
 
-
+  oidc:
+    roles:
+      role-claim-path:
+        - "authorities"
+    auth-server-url: ${AUTH_SERVER_URI:http://127.0.0.1:8080}
+    token:
+      issuer: ${OIDC_ISSUER:any}
+      audience: "reporting-service"
 
 payment:
   auth:
