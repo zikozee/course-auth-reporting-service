@@ -103,3 +103,18 @@ Invoke different services through REST with JSON
 Easily start your REST Web Services
 
 [Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+
+- this avoids auto-discovery so quarkus can start without checking if authserver is enabled
+```yaml
+quarkus:
+  oidc:
+    auth-server-url: ${AUTH_SERVER_URI:http://127.0.0.1:8080}
+    discovery-enabled: false
+    jwks-path: ${OIDC_JWKS_PATH:/oauth2/jwks}   # relative to auth-server-url
+    roles:
+      role-claim-path:
+        - "authorities"
+    token:
+      issuer: ${OIDC_ISSUER:any}
+      audience: "reporting-service"
+```

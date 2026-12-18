@@ -4,11 +4,9 @@ package com.zee.reporting.controller;
 import com.zee.reporting.datatype.MessageType;
 import com.zee.reporting.dto.ApiResponse;
 import com.zee.reporting.dto.PaymentDto;
-import com.zee.reporting.permission.Permission;
 import com.zee.reporting.proxy.PaymentClientUtil;
 import com.zee.reporting.proxy.dto.UserTransactionResponse;
 import com.zee.reporting.service.ReportingService;
-import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -35,14 +33,13 @@ public class ReportingController {
 
     @GET
     @Path("range")
-    @RolesAllowed(value = Permission.VIEW_PAYMENT)
     public Response getPaymentsInRange(@QueryParam("startDate")LocalDate startDate,
                                        @QueryParam("endDate")LocalDate endDate) {
 
         return Response.ok(ApiResponse.<List<PaymentDto>>builder()
                         .successful(true)
                         .messageType(MessageType.SUCCESS)
-                        .data(reportingService.fetchPaymentsInDatRange(startDate, endDate))
+                        .data(reportingService.fetchPaymentsInDateRange(startDate, endDate))
                         .build()
                 )
                 .build();
@@ -51,7 +48,6 @@ public class ReportingController {
 
     @GET
     @Path("page")
-    @RolesAllowed(value = Permission.VIEW_PAYMENT)
     public Response getPaymentsInRange(@QueryParam("pageSize")int pageSize) {
 
         return Response.ok(ApiResponse.<List<PaymentDto>>builder()
@@ -67,7 +63,6 @@ public class ReportingController {
 
     @GET
     @Path("transactions")
-    @RolesAllowed(value = Permission.VIEW_PAYMENT)
     public Response getPaymentsTransactions(@QueryParam("startDate")LocalDate startDate) {
 
         return Response.ok(ApiResponse.<UserTransactionResponse>builder()

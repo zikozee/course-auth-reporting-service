@@ -3,7 +3,6 @@ package com.zee.reporting.proxy;
 
 import com.zee.reporting.dto.ApiResponse;
 import com.zee.reporting.proxy.dto.AccessTokenResponse;
-import com.zee.reporting.proxy.dto.UserTransactionResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.core.Response;

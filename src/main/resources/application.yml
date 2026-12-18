@@ -9,7 +9,7 @@ quarkus:
     username: ${REPORTING_DB_USERNAME:postgres}
     password: ${REPORTING_DB_PASSWORD:postgres}
     jdbc:
-      url: jdbc:postgresql://${REPORTING_DB_HOSTNAME:localhost}:5432/${REPORTING_DB_NAME:auth_demo}
+      url: jdbc:postgresql://${REPORTING_DB_HOSTNAME:localhost}:5432/${REPORTING_DB_NAME:auth_course}
       max-size: 10
       ide-removal-interval: 2M
 
@@ -35,16 +35,7 @@ quarkus:
     payment-server:
       uri: ${PAYMENT_SERVER_URI:http://localhost:9090/payment}
 
-  oidc:
-    roles:
-      role-claim-path:
-        - "authorities"
-    auth-server-url: ${AUTH_SERVER_URI:http://127.0.0.1:8080}
-    token:
-      #This property must be changed with the actual public host-name, It will be varying from server to server.
-      issuer: ${OIDC_ISSUER:any}
-      #Audience validation
-      audience: "reporting-service"
+
 
 payment:
   auth:

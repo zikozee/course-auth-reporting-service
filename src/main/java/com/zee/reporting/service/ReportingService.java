@@ -1,7 +1,6 @@
 package com.zee.reporting.service;
 
 
-import com.aayushatharva.brotli4j.common.annotations.Local;
 import com.zee.reporting.dto.PaymentDto;
 import com.zee.reporting.entity.Payment;
 import com.zee.reporting.repository.ReportRepository;
@@ -28,7 +27,7 @@ public class ReportingService {
     private final ReportRepository reportRepository;
     private final MapperUtil mapperUtil;
 
-    public List<PaymentDto> fetchPaymentsInDatRange(LocalDate startDate, LocalDate endDate){
+    public List<PaymentDto> fetchPaymentsInDateRange(LocalDate startDate, LocalDate endDate){
         if(startDate == null){
             startDate = LocalDate.now(ZoneId.systemDefault());
         }
